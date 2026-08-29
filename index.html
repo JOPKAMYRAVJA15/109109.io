@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>109109.io</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #f6f8fa;
+        color: #24292e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background: white;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        max-width: 400px;
+        width: 100%;
+        text-align: center;
+      }
+      h1 {
+        color: #0366d6;
+        margin-bottom: 1rem;
+      }
+      p {
+        color: #586069;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+      }
+      input[type="text"] {
+        width: 70%;
+        padding: 10px;
+        border: 1px solid #d1d5da;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+      button {
+        padding: 10px 20px;
+        background-color: #0366d6;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background-color: #025ac5;
+      }
+      #result {
+        margin-top: 1.5rem;
+        font-weight: bold;
+        height: 24px; /* Чтобы страница не прыгала при появлении текста */
+      }
+      .success {
+        color: #2ea44f;
+      }
+      .error {
+        color: #cb2431;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1></h1>
+      <p>ТЧКГ ПУИХСЪ КГТИСЫЩМ ЩЦМД</p>
+      
+      <input type="text" id="userInput" placeholder="               " />
+      <button onclick="checkWord()">Ввести</button>
+      
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function checkWord() {
+        // Получаем значение из поля ввода
+        const input = document.getElementById('userInput').value.trim().toLowerCase();
+        const resultDiv = document.getElementById('result');
+        
+        // Очищаем предыдущие результаты
+        resultDiv.textContent = '';
+        resultDiv.className = '';
+
+        // Секретное слово
+        const secretWord = 'рикрол';
+
+        if (input === secretWord) {
+          resultDiv.textContent = 'ВРАТА АДА МАНЯТ ЛЮБОПЫТНЫХ';
+          resultDiv.classList.add('success');
+        } else {
+          // Если поле пустое, ничего не делаем или можно вывести подсказку
+          if (input !== '') {
+            resultDiv.textContent = 'КОЛЬ НА СКРЫТЫЕ ДЕТАЛИ И КОДЫ ВНИМАНИЯ НЕ ОБРАЩАЙТЕ, НЕ МЕСТО ВАМ СДЕСЬ ИСКАТЬ КЛЮЧЬ ПОДБОРОМ';
+            resultDiv.classList.add('error');
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
